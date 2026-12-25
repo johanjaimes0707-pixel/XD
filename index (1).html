@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090914">
+  <meta name="description" content="Página oficial de FM GREYRAT, comunidad de Free Fire.">
+  <title>FM GREYRAT | Comunidad Free Fire</title>
+  <style>
+    :root {
+      --bg:#090914; --panel:#111222; --panel2:#17182d; --line:rgba(174,164,255,.17);
+      --text:#f4f3ff; --muted:#aaa9c4; --purple:#9b7cff; --ice:#8de8ff;
+      --glow:0 0 35px rgba(139,110,255,.16); --radius:20px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(103,75,190,.2),transparent 34%),radial-gradient(ellipse at 0% 45%,rgba(61,165,190,.09),transparent 30%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(9,9,20,.83);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.08em}
+    .crest{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(141,232,255,.55);border-radius:13px;color:var(--ice);font-weight:950;box-shadow:var(--glow);transform:rotate(-5deg)}
+    .brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.24em;margin-top:3px}
+    nav{display:flex;align-items:center;gap:22px;color:var(--muted);font-size:13px}
+    nav a:hover{color:var(--ice)}
+    .menu{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;font-size:18px}
+    .hero{padding:92px 0 72px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px;min-height:570px}
+    .eyebrow{color:var(--ice);font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+    h1{font-size:clamp(42px,7vw,78px);line-height:.98;letter-spacing:-.055em;margin:18px 0}
+    h1 span{background:linear-gradient(100deg,#fff 10%,var(--ice) 45%,var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{color:var(--muted);line-height:1.8;max-width:570px;font-size:16px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:12px;font-weight:800;font-size:13px;border:1px solid var(--line);transition:.2s}
+    .btn.primary{background:linear-gradient(110deg,#8e70ff,#5e9dff);border:0;color:white;box-shadow:0 10px 30px rgba(117,99,255,.25)}
+    .btn:hover{transform:translateY(-2px)}
+    .hero-card{position:relative;border:1px solid rgba(141,232,255,.25);border-radius:28px;padding:28px;background:linear-gradient(145deg,rgba(29,31,58,.96),rgba(13,14,28,.95));box-shadow:var(--glow);overflow:hidden;min-height:330px;display:flex;flex-direction:column;justify-content:space-between}
+    .hero-card:before{content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(141,232,255,.17);border-radius:50%;right:-80px;top:-90px;box-shadow:0 0 0 25px rgba(141,232,255,.025),0 0 0 55px rgba(141,232,255,.02)}
+    .sigil{font-size:88px;font-weight:1000;letter-spacing:-.12em;color:transparent;-webkit-text-stroke:1px rgba(141,232,255,.8);text-shadow:0 0 35px rgba(141,232,255,.22);position:relative}
+    .card-bottom{position:relative}
+    .card-bottom strong{font-size:22px;letter-spacing:.12em}
+    .card-bottom p{color:var(--muted);font-size:12px;letter-spacing:.16em;margin:8px 0 0}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-5px}
+    .stat{background:rgba(17,18,34,.8);border:1px solid var(--line);padding:19px;border-radius:16px}
+    .stat b{display:block;font-size:25px;color:var(--ice)}
+    .stat span{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+    section{padding:66px 0}
+    .section-head{margin-bottom:26px}
+    .section-head h2{font-size:clamp(27px,4vw,39px);margin:9px 0}
+    .section-head p{color:var(--muted);line-height:1.7;margin:0;max-width:650px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .tile{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-height:175px}
+    .tile .ico{font-size:25px}
+    .tile h3{margin:15px 0 7px;font-size:17px}
+    .tile p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+    .panel h3{margin:0 0 14px}
+    .list{display:grid;gap:12px}
+    .item{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+    .item:last-child{border:0}
+    .item span:last-child{color:var(--muted);text-align:right}
+    .notice{border:1px solid rgba(141,232,255,.25);background:linear-gradient(110deg,rgba(117,99,255,.12),rgba(141,232,255,.06));border-radius:18px;padding:22px;line-height:1.7;color:#dedcf5}
+    .notice b{color:var(--ice)}
+    form{display:grid;gap:12px}
+    input,select,textarea{width:100%;padding:13px 14px;background:#0b0c19;border:1px solid var(--line);border-radius:11px;color:var(--text);font:inherit;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--ice)}
+    label{font-size:12px;color:var(--muted);display:grid;gap:7px}
+    .form-note{font-size:11px;color:var(--muted);line-height:1.6}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px}
+    .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:6px 10px;color:var(--ice);font-size:10px;letter-spacing:.12em}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:65px;min-height:auto}.hero-card{min-height:270px}.grid{grid-template-columns:1fr 1fr}nav{display:none;position:absolute;top:76px;left:0;right:0;background:#0c0c1a;padding:18px 22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}.two{grid-template-columns:1fr}}
+    @media(max-width:520px){.wrap{width:min(100% - 28px,1120px)}.grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:13px}.stat b{font-size:21px}.stat span{font-size:9px}.hero{gap:28px}.sigil{font-size:70px}section{padding:48px 0}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio"><span class="crest">FM</span><span>GREYRAT<small>FREE FIRE COMMUNITY</small></span></a>
+    <nav id="nav">
+      <a href="#inicio">Inicio</a><a href="#comunidad">Comunidad</a><a href="#actividades">Actividades</a><a href="#ranking">Ranking</a><a href="#reclutamiento">Reclutamiento</a>
+    </nav>
+    <button class="menu" id="menu" aria-label="Abrir menú">☰</button>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" id="inicio">
+      <div>
+        <div class="eyebrow">❄ Clan nivel 6 · Free Fire</div>
+        <h1>FM <span>GREYRAT</span></h1>
+        <p class="lead">Más que un clan, una comunidad. Un espacio para jugar, mejorar, competir y compartir. Estamos construyendo nuestra próxima etapa, integrante por integrante.</p>
+        <div class="actions"><a class="btn primary" href="#reclutamiento">Quiero unirme ↗</a><a class="btn" href="#actividades">Ver actividades</a></div>
+      </div>
+      <div class="hero-card">
+        <span class="tag">OFFICIAL CLAN PAGE</span>
+        <div class="sigil">FM</div>
+        <div class="card-bottom"><strong>DISCIPLINA · RESPETO · EVOLUCIÓN</strong><p>EST. FREE FIRE COMMUNITY</p></div>
+      </div>
+    </section>
+    <div class="stats">
+      <div class="stat"><b>11</b><span>Integrantes actuales</span></div>
+      <div class="stat"><b>6</b><span>Nivel del clan</span></div>
+      <div class="stat"><b>40</b><span>Meta de integrantes</span></div>
+    </div>
+
+    <section id="comunidad">
+      <div class="section-head"><div class="eyebrow">Quiénes somos</div><h2>Una comunidad que crece unida.</h2><p>FM GREYRAT combina el lado competitivo de Free Fire con un ambiente social. Queremos que cada miembro tenga un lugar, participe y pueda mejorar a su ritmo.</p></div>
+      <div class="grid">
+        <article class="tile"><div class="ico">🏆</div><h3>Espíritu competitivo</h3><p>Prácticas, escuadras, salas y torneos internos para desarrollar el juego en equipo.</p></article>
+        <article class="tile"><div class="ico">🎮</div><h3>Comunidad activa</h3><p>Partidas casuales, retos y espacios para encontrar compañeros de juego.</p></article>
+        <article class="tile"><div class="ico">🤝</div><h3>Respeto primero</h3><p>Buena convivencia, comunicación y apoyo entre todos los integrantes.</p></article>
+      </div>
+    </section>
+
+    <section id="actividades">
+      <div class="section-head"><div class="eyebrow">Agenda del clan</div><h2>Actividades</h2><p>Este es un calendario inicial sugerido. Los horarios se anuncian por WhatsApp y Discord.</p></div>
+      <div class="two">
+        <div class="panel"><h3>📅 Semana Greyrat</h3><div class="list">
+          <div class="item"><b>Lunes</b><span>Organización y reclutamiento</span></div>
+          <div class="item"><b>Martes</b><span>Ranked en escuadra</span></div>
+          <div class="item"><b>Miércoles</b><span>Entrenamiento</span></div>
+          <div class="item"><b>Jueves</b><span>Retos internos</span></div>
+          <div class="item"><b>Viernes</b><span>Noche de salas</span></div>
+          <div class="item"><b>Sábado</b><span>Torneo interno</span></div>
+          <div class="item"><b>Domingo</b><span>Comunidad y resumen</span></div>
+        </div></div>
+        <div class="panel"><h3>📣 Próximamente</h3><div class="notice"><b>Cuando lleguemos a 40 integrantes</b>, el administrador ARXZEN pondrá en marcha nuevas actividades y proyectos para el clan, incluyendo iniciativas para fortalecer la comunidad y el competitivo.</div><p class="form-note" style="margin-top:15px">Los eventos se confirmarán oficialmente en nuestros canales. Esta agenda puede cambiar según la disponibilidad de los miembros.</p></div>
+      </div>
+    </section>
+
+    <section id="ranking">
+      <div class="section-head"><div class="eyebrow">Reconocimiento</div><h2>Ranking y reconocimientos</h2><p>El ranking se habilitará cuando comencemos a registrar las actividades. No publicamos resultados inventados.</p></div>
+      <div class="two">
+        <div class="panel"><h3>⭐ Puntos de actividad</h3><div class="list">
+          <div class="item"><b>Participar en evento</b><span>+5 puntos</span></div>
+          <div class="item"><b>Entrenamiento</b><span>+5 puntos</span></div>
+          <div class="item"><b>Victoria en enfrentamiento</b><span>+10 puntos</span></div>
+          <div class="item"><b>Ganar torneo interno</b><span>+20 puntos</span></div>
+          <div class="item"><b>Apoyar en organización</b><span>+5 puntos</span></div>
+        </div></div>
+        <div class="panel"><h3>🏅 Distinciones</h3><div class="list">
+          <div class="item"><b>MVP de la semana</b><span>Por rendimiento</span></div>
+          <div class="item"><b>Más activo</b><span>Por participación</span></div>
+          <div class="item"><b>Mejor compañero</b><span>Por compañerismo</span></div>
+          <div class="item"><b>Mejor jugada</b><span>Por creatividad</span></div>
+        </div></div>
+      </div>
+    </section>
+
+    <section id="reclutamiento">
+      <div class="section-head"><div class="eyebrow">Únete a nosotros</div><h2>¿Quieres ser parte de FM GREYRAT?</h2><p>Completa tus datos para preparar una solicitud de ingreso. El equipo de administración podrá revisar tu información.</p></div>
+      <div class="two">
+        <div class="panel">
+          <form id="joinForm">
+            <label>Nombre o apodo en el juego<input id="player" required maxlength="30" placeholder="Tu nick de Free Fire"></label>
+            <label>UID de Free Fire<input id="uid" required inputmode="numeric" maxlength="20" placeholder="Tu UID"></label>
+            <label>Rol principal<select id="role"><option>L1 / Rusher</option><option>SP / Francotirador</option><option>Segundo rusher</option><option>Support</option><option>Flexible</option><option>Casual / Social</option></select></label>
+            <label>¿Qué buscas en el clan?<textarea id="about" rows="3" maxlength="250" placeholder="Cuéntanos brevemente..."></textarea></label>
+            <button class="btn primary" type="submit">Preparar solicitud por WhatsApp ↗</button>
+            <p class="form-note">El botón abrirá WhatsApp con tu solicitud lista para enviar. Antes de publicar la web, el administrador debe configurar el número de contacto en el archivo.</p>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>📜 Lo que esperamos</h3>
+          <div class="list">
+            <div class="item"><b>Respeto</b><span>Trato cordial con todos</span></div>
+            <div class="item"><b>Compromiso</b><span>Participar cuando puedas</span></div>
+            <div class="item"><b>Juego limpio</b><span>Sin trampas ni ventajas injustas</span></div>
+            <div class="item"><b>Compañerismo</b><span>Apoyar al equipo</span></div>
+          </div>
+          <p class="form-note">No exigimos estar conectado todo el día. Buscamos personas constantes y respetuosas.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> FM GREYRAT · Página comunitaria no oficial de Garena.</span><span>Administración: <b style="color:var(--ice)">ARXZEN</b> · ATT BOT DE ARXZEN 🤖</span></div></footer>
+<script>
+  // CONFIGURACIÓN: reemplaza el texto por el número de WhatsApp del clan,
+  // con código de país y sin +, espacios ni guiones. Ejemplo: 521234567890
+  const WHATSAPP_NUMBER = "CONFIGURA_TU_NUMERO";
+  const menu = document.getElementById("menu");
+  const nav = document.getElementById("nav");
+  menu.addEventListener("click", () => nav.classList.toggle("open"));
+  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("joinForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const player = document.getElementById("player").value.trim();
+    const uid = document.getElementById("uid").value.trim();
+    const role = document.getElementById("role").value;
+    const about = document.getElementById("about").value.trim() || "Sin comentario";
+    const message = `❄️ SOLICITUD DE INGRESO — FM GREYRAT\n\nNick: ${player}\nUID: ${uid}\nRol: ${role}\nSobre mí: ${about}\n\nEnviado desde la página oficial de FM GREYRAT.`;
+    if (WHATSAPP_NUMBER === "CONFIGURA_TU_NUMERO") {
+      alert("La página funciona, pero falta configurar el número de WhatsApp del clan en el archivo index.html.");
+      return;
+    }
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+  });
+</script>
+</body>
+</html>
